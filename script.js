@@ -20,9 +20,6 @@ const quizAnswer = document.querySelector("#quizAnswer");
 const checkQuizBtn = document.querySelector("#checkQuiz");
 const quizResult = document.querySelector("#quizResult");
 
-let apikey = import.meta.env.VITE_API_KEY;
-let url = "https://openrouter.ai/api/v1/chat/completions";
-
 const getWordInfo = async (word) => {
   loading.classList.remove("hidden");
   resultBox.classList.remove("hidden");
@@ -50,29 +47,21 @@ Return ONLY JSON:
 `;
 
   try {
-    const res = await fetch(url, {
+    const res = await fetch("/api/word", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${apikey}`,
-        "HTTP-Referer": "http://localhost",
-        "X-Title": "Word Learning App",
       },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0.5,
-      }),
+      body: JSON.stringify({ word }),
     });
 
-    if (!res.ok) throw new Error("API Error");
+    if (!res.ok) {
+      const errorData = await res.json();
+      throw new Error(errorData.error || "API Error");
+    }
+
     const data = await res.json();
-    let aiText = data.choices[0].message.content;
-
-    let jsonMatch = aiText.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) throw new Error("JSON Not Found");
-
-    return JSON.parse(jsonMatch[0]);
+    return data;
   } catch (error) {
     console.log(error);
     alert("Failed to Fetch Word Details");
@@ -84,11 +73,11 @@ Return ONLY JSON:
 searchBtn.addEventListener("click", async () => {
   const word = wordInput.value.trim();
   if (!word) return alert("Please Enter a Word");
-
   const wordDetails = await getWordInfo(word);
+  if (!wordDetails) return;
   console.log(wordDetails);
-
   wordTitle.textContent = word.charAt(0).toUpperCase() + word.slice(1);
+
   wordMeaning.textContent = `Meaning: ${wordDetails.meaning}`;
   wordExample.textContent = `Example: ${wordDetails.example}`;
   wordSynonyms.textContent = `Synonyms: ${wordDetails.synonyms.join(", ")}`;
