@@ -64,7 +64,7 @@ Return ONLY JSON:
     return data;
   } catch (error) {
     console.log(error);
-    alert("Failed to Fetch Word Details");
+    alert(`Error: ${error.message}`);
   } finally {
     loading.classList.add("hidden");
   }
