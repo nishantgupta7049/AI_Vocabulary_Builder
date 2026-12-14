@@ -8,20 +8,27 @@
     <link rel="stylesheet" href="./output.css" />
     <link rel="stylesheet" href="./app.css" />
   </head>
+
   <body>
     <div class="app-shell">
+      <!-- HEADER -->
       <header class="topbar">
         <a class="brand" href="#">
           <span class="brand-icon">V</span>
           <span>Vocab<span class="brand-accent">AI</span></span>
         </a>
+
         <div class="topbar-right">
           <span class="live-dot"></span>
           <span class="topbar-label">PERSONAL LEARNING SPACE</span>
+          <button class="theme-toggle" id="themeToggle" type="button">
+            ☼ Light mode
+          </button>
         </div>
       </header>
 
       <main class="main-content">
+        <!-- WELCOME -->
         <section class="welcome-section">
           <div>
             <p class="eyebrow">YOUR PERSONAL AI LEARNING COMPANION</p>
@@ -30,6 +37,7 @@
               Build a stronger vocabulary, one word at a time.
             </p>
           </div>
+
           <div class="date-card">
             <span class="date-icon">✦</span>
             <div>
@@ -39,6 +47,7 @@
           </div>
         </section>
 
+        <!-- STATISTICS -->
         <section class="stats-grid" aria-label="Learning statistics">
           <article class="stat-card">
             <div class="stat-icon purple">▤</div>
@@ -46,18 +55,21 @@
             <strong id="totalWords">0</strong>
             <small>In your word bank</small>
           </article>
+
           <article class="stat-card">
             <div class="stat-icon green">✓</div>
             <p>Words learned today</p>
             <strong id="todayWords">0</strong>
             <small>Daily progress</small>
           </article>
+
           <article class="stat-card">
             <div class="stat-icon orange">♨</div>
             <p>Learning streak</p>
             <strong><span id="streakCount">0</span> <em>days</em></strong>
             <small>Keep your momentum</small>
           </article>
+
           <article class="stat-card">
             <div class="stat-icon blue">◎</div>
             <p>Quiz accuracy</p>
@@ -66,7 +78,9 @@
           </article>
         </section>
 
+        <!-- DASHBOARD -->
         <section class="dashboard-grid">
+          <!-- DAILY GOAL -->
           <article class="panel goal-panel">
             <div class="panel-heading">
               <div>
@@ -75,15 +89,19 @@
               </div>
               <span class="panel-symbol">🎯</span>
             </div>
+
             <div class="goal-numbers">
               <strong id="goalProgressText">0 / 5</strong>
               <span id="goalPercent">0% completed</span>
             </div>
+
             <div class="progress-track">
               <div class="progress-fill" id="goalProgressBar"></div>
             </div>
+
             <div class="goal-footer">
               <span id="goalMessage">Start learning to reach your goal.</span>
+
               <label class="goal-control">
                 Daily goal
                 <select id="dailyGoal">
@@ -97,6 +115,7 @@
             </div>
           </article>
 
+          <!-- SMART REVISION -->
           <article class="panel revision-panel">
             <div class="panel-heading">
               <div>
@@ -105,13 +124,16 @@
               </div>
               <span class="panel-symbol">🧠</span>
             </div>
+
             <div class="revision-count">
               <strong id="dueCount">0</strong>
               <span>words due for revision</span>
             </div>
+
             <p class="muted" id="revisionMessage">
               Your revision list will appear here.
             </p>
+
             <button
               class="btn btn-secondary"
               id="startRevisionBtn"
@@ -122,8 +144,10 @@
           </article>
         </section>
 
+        <!-- MAIN LEARNING AREA -->
         <section class="learning-layout">
           <div class="left-column">
+            <!-- AI WORD SEARCH -->
             <article class="panel search-panel">
               <div class="panel-heading">
                 <div>
@@ -132,9 +156,11 @@
                 </div>
                 <span class="panel-symbol">✧</span>
               </div>
+
               <p class="muted">
                 Enter an English word to explore its meaning and usage.
               </p>
+
               <div class="search-row">
                 <input
                   id="wordInput"
@@ -142,48 +168,58 @@
                   placeholder="e.g. Resilience, Curious..."
                   autocomplete="off"
                 />
+
                 <button class="btn btn-primary" id="searchBtn" type="button">
                   Search <span>→</span>
                 </button>
               </div>
+
               <p id="loading" class="loading hidden">
                 ✦ AI is preparing your word...
               </p>
             </article>
 
+            <!-- WORD RESULT -->
             <article class="panel result-panel hidden" id="resultBox">
               <div class="result-heading">
                 <div>
                   <p class="eyebrow">WORD EXPLORER</p>
                   <h2 id="wordTitle">Word</h2>
                 </div>
+
                 <button class="btn btn-save" id="saveBtn" type="button">
                   ＋ Save word
                 </button>
               </div>
+
               <div class="detail-block">
                 <span class="detail-label">MEANING</span>
                 <p id="wordMeaning"></p>
               </div>
+
               <div class="detail-block">
                 <span class="detail-label">EXAMPLE SENTENCE</span>
                 <p id="wordExample"></p>
               </div>
+
               <div class="detail-columns">
                 <div class="detail-block">
                   <span class="detail-label">SYNONYMS</span>
                   <p id="wordSynonyms"></p>
                 </div>
+
                 <div class="detail-block">
                   <span class="detail-label">ANTONYMS</span>
                   <p id="wordAntonyms"></p>
                 </div>
               </div>
+
               <button class="speak-btn" id="speakBtn" type="button">
                 🔊 Listen to pronunciation
               </button>
             </article>
 
+            <!-- QUICK QUIZ -->
             <article class="panel quiz-panel hidden" id="quizBox">
               <div class="panel-heading">
                 <div>
@@ -192,22 +228,28 @@
                 </div>
                 <span class="quiz-tag">AI QUIZ</span>
               </div>
+
               <p id="quizQuestion" class="quiz-question"></p>
+
               <div class="quiz-answer-row">
                 <input
                   id="quizAnswer"
                   type="text"
                   placeholder="Type your answer..."
                 />
+
                 <button class="btn btn-primary" id="checkQuiz" type="button">
                   Check answer
                 </button>
               </div>
+
               <p id="quizResult" class="quiz-result" aria-live="polite"></p>
             </article>
           </div>
 
+          <!-- SIDEBAR -->
           <aside class="right-column">
+            <!-- WORD BANK -->
             <article class="panel wordbank-panel">
               <div class="panel-heading">
                 <div>
@@ -216,18 +258,22 @@
                 </div>
                 <span class="count-pill" id="wordBankCount">0</span>
               </div>
+
               <input
                 id="wordFilter"
                 class="filter-input"
                 type="search"
                 placeholder="Search saved words..."
               />
+
               <ul id="wordList" class="word-list"></ul>
+
               <p id="emptyWordBank" class="empty-state">
                 No saved words yet. Search and save your first word!
               </p>
             </article>
 
+            <!-- PERFORMANCE -->
             <article class="panel performance-panel">
               <div class="panel-heading">
                 <div>
@@ -236,18 +282,22 @@
                 </div>
                 <span class="panel-symbol">↗</span>
               </div>
+
               <div class="performance-row">
                 <span>Quiz attempts</span>
                 <strong id="performanceAttempts">0</strong>
               </div>
+
               <div class="performance-row">
                 <span>Correct answers</span>
                 <strong id="performanceCorrect">0</strong>
               </div>
+
               <div class="performance-row">
                 <span>Revision completed</span>
                 <strong id="revisionCompleted">0</strong>
               </div>
+
               <div class="mini-note">
                 Your learning data is saved on this device.
               </div>
@@ -255,6 +305,7 @@
           </aside>
         </section>
 
+        <!-- REVISION LIST -->
         <section
           class="panel revision-list-panel hidden"
           id="revisionListPanel"
@@ -264,6 +315,7 @@
               <p class="eyebrow">REVISE AND REMEMBER</p>
               <h2>Words ready for revision</h2>
             </div>
+
             <button
               class="btn btn-secondary"
               id="closeRevisionBtn"
@@ -272,9 +324,128 @@
               Close
             </button>
           </div>
+
           <div id="revisionList" class="revision-list"></div>
         </section>
 
+        <!-- WEEKLY ANALYTICS + FLASHCARDS -->
+        <section class="premium-grid">
+          <article class="panel analytics-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">LAST 7 DAYS</p>
+                <h2>Weekly learning activity</h2>
+              </div>
+              <span class="panel-symbol">📈</span>
+            </div>
+
+            <div
+              id="weeklyChart"
+              class="weekly-chart"
+              aria-label="Words learned over the last seven days"
+            ></div>
+          </article>
+
+          <article class="panel flashcard-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ACTIVE RECALL</p>
+                <h2>Flashcard practice</h2>
+              </div>
+              <span class="panel-symbol">🃏</span>
+            </div>
+
+            <div
+              id="flashcard"
+              class="flashcard"
+              tabindex="0"
+              role="button"
+              aria-label="Tap to flip flashcard"
+            >
+              <small id="flashcardLabel">WORD</small>
+              <strong id="flashcardWord">Save words to begin</strong>
+              <p id="flashcardHint">Your saved vocabulary will appear here.</p>
+            </div>
+
+            <div class="flashcard-actions">
+              <button class="btn btn-secondary" id="flipCardBtn" type="button">
+                Flip card
+              </button>
+
+              <button class="btn btn-primary" id="nextCardBtn" type="button">
+                Next word →
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- BACKUP AND ADVANCED QUIZ -->
+        <section class="panel tools-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR LEARNING DATA</p>
+              <h2>Backup & practice tools</h2>
+            </div>
+            <span class="panel-symbol">✨</span>
+          </div>
+
+          <div class="tools-row">
+            <button class="btn btn-secondary" id="exportWordsBtn" type="button">
+              ↓ Export Word Bank
+            </button>
+
+            <label class="btn btn-secondary import-label">
+              ↑ Import Word Bank
+              <input
+                id="importWordsInput"
+                type="file"
+                accept="application/json,.json"
+                hidden
+              />
+            </label>
+
+            <button
+              class="btn btn-primary"
+              id="startAdvancedQuizBtn"
+              type="button"
+            >
+              Start 10-question quiz →
+            </button>
+          </div>
+
+          <p class="muted tools-note">
+            Export a backup of your saved words, or import a previously exported
+            JSON file. The quiz uses words already in your Word Bank.
+          </p>
+
+          <div class="advanced-quiz hidden" id="advancedQuiz">
+            <div class="advanced-quiz-top">
+              <strong id="advancedQuizProgress">Question 1 of 10</strong>
+              <span id="advancedQuizScore">Score: 0</span>
+            </div>
+
+            <p id="advancedQuizQuestion" class="quiz-question"></p>
+
+            <div id="advancedQuizOptions" class="quiz-options"></div>
+
+            <p
+              id="advancedQuizFeedback"
+              class="quiz-result"
+              aria-live="polite"
+            ></p>
+
+            <button
+              id="advancedQuizNext"
+              class="btn btn-primary"
+              type="button"
+              disabled
+            >
+              Next question →
+            </button>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
         <footer class="footer">
           <span>VocabAI · Smart Vocabulary Learning</span>
           <span>Learn daily. Improve continuously.</span>
