@@ -3,131 +3,285 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI-VOCABULARY_BUILDER</title>
+    <meta name="theme-color" content="#10172a" />
+    <title>AI Vocabulary Builder | Smart Learning</title>
     <link rel="stylesheet" href="./output.css" />
+    <link rel="stylesheet" href="./app.css" />
   </head>
-  <body
-    class="min-h-screen bg-linear-to-br from-indigo-600 via-purple-400 to-pink-500 p-5"
-  >
-    <div class="max-w-8xl mx-auto">
-      <!-- HEADER SECTION -->
-      <div class="text-center mb-8">
-        <h1 class="text-4xl font-semibold text-white drop-shadow-lg">
-          📚Vocabulary Builder
-        </h1>
-        <p class="text-white/90 mt-2 text-lg">Learn new words with AI</p>
-      </div>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#">
+          <span class="brand-icon">V</span>
+          <span>Vocab<span class="brand-accent">AI</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-dot"></span>
+          <span class="topbar-label">PERSONAL LEARNING SPACE</span>
+        </div>
+      </header>
 
-      <div class="grid lg:grid-cols-5 gap-6">
-        <!-- LEFT COLUMN -->
-        <div class="lg:col-span-2 space-y-6">
-          <!-- SEARCH SECTION -->
-          <div
-            class="bg-white/15 backdrop-blur-lg border border-white/20 rounded-3xl p-4 shadow-3xl"
-          >
-            <h2 class="text-2xl font-semibold text-white mb-4 text-center">
-              🔍 Search Vocabulary
-            </h2>
-            <input
-              type="text"
-              placeholder="Enter Any Word..."
-              id="wordInput"
-              class="w-full px-4 py-3 rounded-xl bg-white/80 outline-none text-gray-800"
-            />
-            <button
-              id="searchBtn"
-              class="w-full mt-4 bg-linear-to-r from-indigo-500 to-pink-500 text-white py-3 rounded-xl font-semibold hover:scale-102 transition-all duration-400"
-            >
-              Search
-            </button>
-
-            <div
-              id="loading"
-              class="hidden mt-4 text-center text-white font-semibold animate-pulse"
-            >
-              🤖 AI is generating results...
+      <main class="main-content">
+        <section class="welcome-section">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL AI LEARNING COMPANION</p>
+            <h1>Learn smarter.<br /><span>Grow your vocabulary.</span></h1>
+            <p class="welcome-copy">
+              Build a stronger vocabulary, one word at a time.
+            </p>
+          </div>
+          <div class="date-card">
+            <span class="date-icon">✦</span>
+            <div>
+              <small>TODAY</small>
+              <strong id="todayDate">Your learning day</strong>
             </div>
           </div>
+        </section>
 
-          <!-- SAVED WORDS SECTION -->
-          <div
-            id="savedWords"
-            class="bg-white/15 backdrop-blur-lg border border-white/20 rounded-3xl p-4 shadow-3xl"
-          >
-            <h2 class="text-2xl font-semibold text-white mb-4 text-center">
-              ⭐ My Word Bank
-            </h2>
-            <ul
-              id="wordList"
-              class="space-y-2 list-disc list-inside text-white/90"
-            ></ul>
-          </div>
-        </div>
+        <section class="stats-grid" aria-label="Learning statistics">
+          <article class="stat-card">
+            <div class="stat-icon purple">▤</div>
+            <p>Total words learned</p>
+            <strong id="totalWords">0</strong>
+            <small>In your word bank</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>Words learned today</p>
+            <strong id="todayWords">0</strong>
+            <small>Daily progress</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon orange">♨</div>
+            <p>Learning streak</p>
+            <strong><span id="streakCount">0</span> <em>days</em></strong>
+            <small>Keep your momentum</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon blue">◎</div>
+            <p>Quiz accuracy</p>
+            <strong id="quizAccuracy">0%</strong>
+            <small id="quizAttempts">No attempts yet</small>
+          </article>
+        </section>
 
-        <!-- RIGHT COLUMN -->
-        <div class="lg:col-span-3 space-y-6">
-          <!-- Result Box -->
-          <div
-            id="resultBox"
-            class="hidden bg-white/15 backdrop-blur-lg border border-white/20 rounded-2xl p-6 shadow-2xl"
-          >
-            <div class="flex justify-between items-center mb-5">
-              <h2 id="wordTitle" class="text-2xl font-semibold text-white">
-                Word
-              </h2>
-              <button
-                id="saveBtn"
-                class="bg-green-500 hover:bg-green-400 px-5 py-2 rounded-xl text-white font-semibold"
-              >
-                ❄️ Save Word
+        <section class="dashboard-grid">
+          <article class="panel goal-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">DAILY TARGET</p>
+                <h2>Your learning goal</h2>
+              </div>
+              <span class="panel-symbol">🎯</span>
+            </div>
+            <div class="goal-numbers">
+              <strong id="goalProgressText">0 / 5</strong>
+              <span id="goalPercent">0% completed</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="goalProgressBar"></div>
+            </div>
+            <div class="goal-footer">
+              <span id="goalMessage">Start learning to reach your goal.</span>
+              <label class="goal-control">
+                Daily goal
+                <select id="dailyGoal">
+                  <option value="3">3 words</option>
+                  <option value="5" selected>5 words</option>
+                  <option value="10">10 words</option>
+                  <option value="15">15 words</option>
+                  <option value="20">20 words</option>
+                </select>
+              </label>
+            </div>
+          </article>
+
+          <article class="panel revision-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">SPACED REPETITION</p>
+                <h2>Smart revision</h2>
+              </div>
+              <span class="panel-symbol">🧠</span>
+            </div>
+            <div class="revision-count">
+              <strong id="dueCount">0</strong>
+              <span>words due for revision</span>
+            </div>
+            <p class="muted" id="revisionMessage">
+              Your revision list will appear here.
+            </p>
+            <button
+              class="btn btn-secondary"
+              id="startRevisionBtn"
+              type="button"
+            >
+              Start revision <span>→</span>
+            </button>
+          </article>
+        </section>
+
+        <section class="learning-layout">
+          <div class="left-column">
+            <article class="panel search-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">AI POWERED LEARNING</p>
+                  <h2>Discover a new word</h2>
+                </div>
+                <span class="panel-symbol">✧</span>
+              </div>
+              <p class="muted">
+                Enter an English word to explore its meaning and usage.
+              </p>
+              <div class="search-row">
+                <input
+                  id="wordInput"
+                  type="text"
+                  placeholder="e.g. Resilience, Curious..."
+                  autocomplete="off"
+                />
+                <button class="btn btn-primary" id="searchBtn" type="button">
+                  Search <span>→</span>
+                </button>
+              </div>
+              <p id="loading" class="loading hidden">
+                ✦ AI is preparing your word...
+              </p>
+            </article>
+
+            <article class="panel result-panel hidden" id="resultBox">
+              <div class="result-heading">
+                <div>
+                  <p class="eyebrow">WORD EXPLORER</p>
+                  <h2 id="wordTitle">Word</h2>
+                </div>
+                <button class="btn btn-save" id="saveBtn" type="button">
+                  ＋ Save word
+                </button>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label">MEANING</span>
+                <p id="wordMeaning"></p>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label">EXAMPLE SENTENCE</span>
+                <p id="wordExample"></p>
+              </div>
+              <div class="detail-columns">
+                <div class="detail-block">
+                  <span class="detail-label">SYNONYMS</span>
+                  <p id="wordSynonyms"></p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label">ANTONYMS</span>
+                  <p id="wordAntonyms"></p>
+                </div>
+              </div>
+              <button class="speak-btn" id="speakBtn" type="button">
+                🔊 Listen to pronunciation
               </button>
-            </div>
+            </article>
 
-            <div class="space-y-4">
-              <div class="bg-white/10 p-4 rounded-xl">
-                <p id="wordMeaning" class="text-white"></p>
+            <article class="panel quiz-panel hidden" id="quizBox">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">QUICK KNOWLEDGE CHECK</p>
+                  <h2>Word challenge</h2>
+                </div>
+                <span class="quiz-tag">AI QUIZ</span>
               </div>
-              <div class="bg-white/10 p-4 rounded-xl">
-                <p id="wordExample" class="text-white"></p>
+              <p id="quizQuestion" class="quiz-question"></p>
+              <div class="quiz-answer-row">
+                <input
+                  id="quizAnswer"
+                  type="text"
+                  placeholder="Type your answer..."
+                />
+                <button class="btn btn-primary" id="checkQuiz" type="button">
+                  Check answer
+                </button>
               </div>
-              <div class="bg-white/10 p-4 rounded-xl">
-                <p id="wordSynonyms" class="text-white"></p>
-              </div>
-              <div class="bg-white/10 p-4 rounded-xl">
-                <p id="wordAntonyms" class="text-white"></p>
-              </div>
-            </div>
+              <p id="quizResult" class="quiz-result" aria-live="polite"></p>
+            </article>
           </div>
 
-          <!-- QUIZ Box -->
-          <div
-            id="quizBox"
-            class="bg-white/15 backdrop-blur-lg border border-white/20 rounded-2xl p-6 shadow-2xl hidden"
-          >
-            <h2 class="text-2xl font-semibold text-white mb-4 text-center">
-              🧠 Quiz Answer
-            </h2>
-            <p class="text-white mb-4 font-semibold" id="quizQuestion"></p>
-            <input
-              type="text"
-              id="quizAnswer"
-              placeholder="Type your answer here..."
-              class="w-full px-4 py-3 rounded-xl bg-white/80 outline-none text-gray-800 mt-4"
-            />
+          <aside class="right-column">
+            <article class="panel wordbank-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                  <h2>My word bank</h2>
+                </div>
+                <span class="count-pill" id="wordBankCount">0</span>
+              </div>
+              <input
+                id="wordFilter"
+                class="filter-input"
+                type="search"
+                placeholder="Search saved words..."
+              />
+              <ul id="wordList" class="word-list"></ul>
+              <p id="emptyWordBank" class="empty-state">
+                No saved words yet. Search and save your first word!
+              </p>
+            </article>
+
+            <article class="panel performance-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">YOUR ACTIVITY</p>
+                  <h2>Learning performance</h2>
+                </div>
+                <span class="panel-symbol">↗</span>
+              </div>
+              <div class="performance-row">
+                <span>Quiz attempts</span>
+                <strong id="performanceAttempts">0</strong>
+              </div>
+              <div class="performance-row">
+                <span>Correct answers</span>
+                <strong id="performanceCorrect">0</strong>
+              </div>
+              <div class="performance-row">
+                <span>Revision completed</span>
+                <strong id="revisionCompleted">0</strong>
+              </div>
+              <div class="mini-note">
+                Your learning data is saved on this device.
+              </div>
+            </article>
+          </aside>
+        </section>
+
+        <section
+          class="panel revision-list-panel hidden"
+          id="revisionListPanel"
+        >
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">REVISE AND REMEMBER</p>
+              <h2>Words ready for revision</h2>
+            </div>
             <button
-              id="checkQuiz"
-              class="mt-4 bg-linear-to-r from-indigo-500 to-pink-500 text-white p-3 rounded-xl font-semibold hover:bg-indigo-400"
+              class="btn btn-secondary"
+              id="closeRevisionBtn"
+              type="button"
             >
-              Submit Answer
+              Close
             </button>
-            <p
-              id="quizResult"
-              class="mt-4 text-center text-lg text-white font-semibold"
-            ></p>
           </div>
-        </div>
-      </div>
+          <div id="revisionList" class="revision-list"></div>
+        </section>
+
+        <footer class="footer">
+          <span>VocabAI · Smart Vocabulary Learning</span>
+          <span>Learn daily. Improve continuously.</span>
+        </footer>
+      </main>
     </div>
+
     <script src="./script.js"></script>
   </body>
 </html>
